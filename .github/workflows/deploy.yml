@@ -1,0 +1,15 @@
+name: CI/CD Pipeline
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Simular Build da App 1
+      run: echo "Construindo imagem meudocker/app1:latest..."
+    - name: Simular Build da App 2
+      run: echo "Construindo imagem meudocker/app2:latest..."
+    - name: Simular Deploy K8s
+      run: echo "Aplicando manifestos no cluster..."
