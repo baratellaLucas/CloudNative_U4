@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-produtor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: produtor
+  template:
+    metadata:
+      labels:
+        app: produtor
+    spec:
+      containers:
+      - name: produtor
+        image: hashicorp/http-echo
+        args:
+          - "-text=Microsservico Produtor OK - Simulando resposta em Python"
+          - "-listen=:5678"
+        ports:
+        - containerPort: 5678
+        resources:
+          requests:
+            cpu: "50m"
+          limits:
+            cpu: "100m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-produtor
+spec:
+  selector:
+    app: produtor
+  ports:
+  - port: 80
+    targetPort: 5678
